@@ -1,0 +1,44 @@
+@echo off
+setlocal
+echo ================================
+echo Cleaning temporary folders...
+echo ================================
+
+:: --- Clear User Temp ---
+if exist "%TEMP%\" (
+    echo Cleaning %TEMP%...
+    cd /d "%TEMP%"
+    del /f /s /q *.* 2>nul
+    for /d %%x in (*) do rmdir /s /q "%%x"
+) else (
+    echo Skipped: %TEMP% does not exist.
+)
+
+:: --- Clear System Temp ---
+if exist "C:\Windows\Temp\" (
+    echo Cleaning C:\Windows\Temp...
+    cd /d "C:\Windows\Temp"
+    del /f /s /q *.* 2>nul
+    for /d %%x in (*) do rmdir /s /q "%%x"
+) else (
+    echo Skipped: C:\Windows\Temp not found.
+)
+
+:: --- Clear Prefetch ---
+if exist "C:\Windows\Prefetch\" (
+    echo Cleaning Prefetch...
+    cd /d "C:\Windows\Prefetch"
+    del /f /s /q *.* 2>nul
+    for /d %%x in (*) do rmdir /s /q "%%x"
+) else (
+    echo Skipped: C:\Windows\Prefetch not found.
+)
+
+echo.
+echo Launching Disk Cleanup preset: 1...
+:: cleanmgr.exe /sagerun:1
+cleanmgr.exe /d C:
+
+echo.
+echo Cleanup complete.
+endlocal
